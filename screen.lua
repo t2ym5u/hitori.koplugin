@@ -196,6 +196,15 @@ function HitoriScreen:onUndo()
     self:refreshActionBar()
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle. No clock: counts only. A hint or the solution shown keeps it
+-- out of the records.
+function HitoriScreen:solveRecord()
+    local b = self.board
+    if b:isShowingSolution() or not b:isSolved() then return nil end
+    return { size = T("%1×%1", b.n), level = b.difficulty }
+end
+
 function HitoriScreen:isRoundOver()
     return self.board:isSolved()
 end
